@@ -9,10 +9,10 @@ class PaymentController extends Controller
     public function nonce(Request $request){
 
       $gateway = new \Braintree\Gateway([
-        'environment' => 'sandbox',
-        'merchantId' => 'sqz9bg7z2tr87qrf',
-        'publicKey' => 'k64srjftdsf5tfvk',
-        'privateKey' => 'faae27a418fb7c080532714d78d7cdf1'
+        'environment' => config('services.braintree.environment'),
+        'merchantId' => config('services.braintree.merchant_id'),
+        'publicKey' => config('services.braintree.public_key'),
+        'privateKey' => config('services.braintree.private_key')
       ]);
 
       $nonceFromTheClient = $request->nonce;

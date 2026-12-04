@@ -17,14 +17,14 @@ Il database ha 18 migrazioni, con relazioni molti a molti tra ristoranti, menu, 
 
 ```bash
 composer install
+cp .env.example .env   # poi imposta i dati del database e le chiavi sandbox di Braintree
 npm install && npm run dev
-cp .env.example .env   # poi imposta i dati del database
 php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
 
-Per i pagamenti serve un account sandbox di Braintree.
+Per i pagamenti serve un account sandbox di Braintree: le chiavi vanno nel `.env` (`BRAINTREE_*` e `MIX_BRAINTREE_TOKENIZATION_KEY`) prima di `npm run dev`.
 
 ## Schermate
 

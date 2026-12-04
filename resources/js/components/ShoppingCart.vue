@@ -346,8 +346,7 @@ export default {
    proceedMethod(){
      this.proceed = !this.proceed;
      braintree.client.create({
-            //inserire tokenization del proprio account
-            authorization: "sandbox_q7hqzqvd_sqz9bg7z2tr87qrf"
+            authorization: process.env.MIX_BRAINTREE_TOKENIZATION_KEY
         })
         .then(clientInstance => {
             let options = {
